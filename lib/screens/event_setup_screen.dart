@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/event_provider.dart';
 
 class EventSetupScreen extends StatefulWidget {
   const EventSetupScreen({Key? key}) : super(key: key);
@@ -58,13 +60,21 @@ class _EventSetupScreenState extends State<EventSetupScreen> {
                 controller: _capacityController,
                 decoration: const InputDecoration(labelText: 'Maximum Capacity'),
                 keyboardType: TextInputType.number,
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                validator: (val) {
+                  if (val == null || val.isEmpty) return 'Required';
+                  if (int.tryParse(val) == null) return 'Must be a number';
+                  return null;
+                },
               ),
               const SizedBox(height: 32),
               ElevatedButton(
                 onPressed: () {
                   if (_formKey.currentState!.validate() && _selectedDate != null) {
-                    // Logic mapped in next commit
+                    Provider.of<EventProvider>(context, listen: false).createEvent(
+                      _nameController.text,
+                      _selectedDate!,
+                      int.parse(_capacityController.text),
+                    );
                     Navigator.pushReplacementNamed(context, '/dashboard');
                   } else if (_selectedDate == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
