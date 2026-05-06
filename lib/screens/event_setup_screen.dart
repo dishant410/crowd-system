@@ -16,6 +16,17 @@ class _EventSetupScreenState extends State<EventSetupScreen> {
   DateTime? _selectedDate;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = Provider.of<EventProvider>(context, listen: false);
+      if (provider.currentEvent != null) {
+        Navigator.pushReplacementNamed(context, '/dashboard');
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Event Setup')),

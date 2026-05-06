@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'providers/event_provider.dart';
 import 'screens/event_setup_screen.dart';
@@ -6,7 +7,12 @@ import 'screens/dashboard_screen.dart';
 import 'screens/check_in_screen.dart';
 import 'screens/logs_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await Hive.openBox('eventBox');
+  await Hive.openBox('participantsBox');
+  
   runApp(const SmartEventApp());
 }
 
